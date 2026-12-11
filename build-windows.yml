@@ -15,13 +15,13 @@ jobs:
         with:
           python-version: "3.12"
       - name: Зависимости
-        run: pip install numpy scipy Pillow PySide6 reportlab xlrd openpyxl pytest pyinstaller
+        run: pip install numpy scipy Pillow PySide6 pytest pyinstaller
       - name: Тесты
         run: python -m pytest -q tests
       - name: Образцы
         run: python tools/make_samples.py
       - name: Сборка exe
-        run: pyinstaller --noconfirm --windowed --name CatNesting --icon assets/CatNesting.ico --collect-submodules reportlab main.py
+        run: pyinstaller --noconfirm --windowed --name CatNesting --icon assets/CatNesting.ico main.py
       - name: Добавить образцы
         run: Copy-Item -Recurse samples dist\CatNesting\samples
       - name: Установщик
